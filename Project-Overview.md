@@ -1,42 +1,65 @@
 # Overview
 
-TBD: Add your project overview, including goals and motivation. Include at least one block diagram showing all hardware components and interactions.
+The goal of this project is to create a proof-of-concept multi-node / multi-machine robotics software runtime. [ROS](https://ros.org) is a popular framework for robotics software and is useful for R&D but can be overly complex and difficult to troubleshoot and optimize for some applications.
+
+The demo application will provide a camera streaming interface using a USB web camera, an NVIDIA Jetson Nano, and a web interface. The Jetson Nano will run two primary services: a web server and a camera streaming server.
+
+- The web server will be responsible for serving the web app to the user and for forwarding camera commands from the user interface to the camera server. The web server and the user interface will communicate via websocket.
+- The camera server will be responsible for connecting to the USB camera hardware and providing a WebRTC video stream to the user interface. The camera server will use standard Linux video technology such as UVC, v4l2, and gstreamer.
+- The web server and camera servers will run as separate processes and communicate via ZeroMQ socket.
+- Messages between nodes will be defined using Protobuf.
+
+TODO(@DomenicP): add a block diagram.
+
+The learning objective for this project is to better understand software messaging passing in multi-node/machine and soft real-time contexts. ZeroMQ is able to abstract across a variety of transports (shared memory, sockets, WebSockets, etc.) making it an interesting technology for this application.
 
 # Target Build System
 
-TBD: Mention whether you plan to use buildroot or Yocto.
+The project will be built using Yocto Kirkstone.
 
 # Hardware Platform
 
-TBD: Mention hardware platform you plan to use. Include additional detail about how you plan to support with your build platform, including links to relevant documentation, if not in the list of currently [Supported Hardware](https://github.com/cu-ecen-aeld/aesd-assignments/wiki/Supported-Hardware-Platforms).
+The target hardware for the project is the NVIDIA Jetson Nano Developer Kit (SD Card, 1GB). The Board Support Package (BSP) and Yocto integration will be provided by [meta-tegra](https://github.com/OE4T/meta-tegra/tree/kirkstone-l4t-r32.7.x) on the `kirkstone-l4t-r32.7.x` branch.
 
-TBD: Mention the number and type of boards you would like to borrow from the department for your project or if you plan to source the hardware yourself.
+- Yocto version: `kirkstone` ([docs](https://docs.yoctoproject.org/4.0.22/))
+- NVIDIA Jetpack version: 4.6.5 ([docs](https://developer.nvidia.com/jetpack-sdk-465))
+- Jetson Linux version: R32.7.5 ([docs](https://docs.nvidia.com/jetson/archives/l4t-archived/l4t-3275/index.html))
 
 # Open Source Projects Used
 
-TBD: Mention any open source project content you intend to use with the project, beyond the base platform buildroot/yocto packages already used in assignments.
+Key open-source dependencies of this project include:
+
+- [GStreamer](https://gstreamer.freedesktop.org/): open-source multimedia framework.
+- [Protobuf](https://protobuf.dev/): language-neutral, platform-neutral extensible mechanisms for serializing structured data.
+- [ZeroMQ](https://zeromq.org/): open-source universal messaging library.
+
+Additional open-source projects may be highlighted on this page as the design progresses.
 
 # Previously Discussed Content
 
-TBD: Mention any content covered in previous assignments, lectures, or book sections you plan to use with the project as a basis. For instance, if you plan to use the aesdsocket or aesdchar componets either partially or completely.
+Topics from previous courses that will be used in this project:
+
+- Yocto build system for packaging Linux software.
+- Linux daemons and system services.
+- Linux hardware interfaces.
+- Socket communication.
 
 # New Content
 
-TBD: Mention the new content you plan to cover with your assignment, separating between items we've discussed in class already but not included in previous assignments and items we have not yet discussed in class.
+- Systemd as the system service manager.
+- Linux camera hardware interfaces.
+- Abstractions over sockets (0MQ).
+- Web interfaces to embedded systems.
 
 # Shared Material
 
-TBD: Detail any portion of the project leveraged from other coursework or using [components from previous semesters](https://github.com/cu-ecen-5013/buildroot-assignments-base/wiki) by yourself or others.
+This project is standalone from prior coursework in this sequence (beyond referencing basic Yocto examples from the previous course) and does not build on other student's assignments.
 
 # Source Code Organization
 
-TBD: Modify the content below:
+The Yocto Repository will be hosted at <https://github.com/cu-ecen-aeld/final-project-DomenicP>.
 
-Buildroot or Yocto Repository will be hosted at [TBD]
-
-ApplicationX code will be hosted in in a repository at [TBD]
-
-We request X additional repositories for application Y and Z.
+The application code will be hosted at <https://github.com/DomenicP/final-project-assignment-DomenicP>.
 
 # Schedule Page
 
