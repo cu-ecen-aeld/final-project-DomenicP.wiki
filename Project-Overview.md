@@ -57,7 +57,7 @@ This project is standalone from prior coursework in this sequence (beyond refere
 
 # Source Code Organization
 
-The Yocto Repository will be hosted at <https://github.com/cu-ecen-aeld/final-project-DomenicP>.
+The Yocto configuration will be hosted at <https://github.com/cu-ecen-aeld/final-project-DomenicP>.
 
 The application code will be hosted at <https://github.com/DomenicP/final-project-assignment-DomenicP>.
 
