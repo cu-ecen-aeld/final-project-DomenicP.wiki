@@ -40,4 +40,4 @@ We request X additional repositories for application Y and Z.
 
 # Schedule Page
 
-TBD: Include link to shared schedule wiki page below.
+The project schedule can be found [here](https://github.com/users/DomenicP/projects/1/views/1).
