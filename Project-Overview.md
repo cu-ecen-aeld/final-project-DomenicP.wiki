@@ -1,17 +1,16 @@
 # Overview
 
-The goal of this project is to create a proof-of-concept multi-node / multi-machine robotics software runtime. [ROS](https://ros.org) is a popular framework for robotics software and is useful for R&D but can be overly complex and difficult to troubleshoot and optimize for some applications.
+The goal of this project is to create a proof-of-concept multi-node / multi-machine robotics software runtime. [ROS](https://ros.org) is a popular framework for robotics software and is useful for R&D but can be overly complex and difficult to troubleshoot and optimize for some use cases.
 
-The demo application will provide a camera streaming interface using a USB web camera, an NVIDIA Jetson Nano, and a web interface. The Jetson Nano will run two primary services: a web server and a camera streaming server.
+To provide some more interesting embedded hardware interaction, the demo system will provide a camera streaming interface using a USB web camera and an NVIDIA Jetson Nano. The system will feature three nodes in the service graph: a web application, a web server, and a camera server. The web server and camera server will run on the Jetson Nano and the web app will be served to and run on the user's PC.
 
-- The web server will be responsible for serving the web app to the user and for forwarding camera commands from the user interface to the camera server. The web server and the user interface will communicate via websocket.
+- The web server will be responsible for serving the web app to the user and for forwarding camera commands from the user interface to the camera server. The web server and the user interface will communicate via WebSocket.
 - The camera server will be responsible for connecting to the USB camera hardware and providing a WebRTC video stream to the user interface. The camera server will use standard Linux video technology such as UVC, v4l2, and gstreamer.
-- The web server and camera servers will run as separate processes and communicate via ZeroMQ socket.
-- Messages between nodes will be defined using Protobuf.
+- The web server and camera servers will run as separate processes and communicate via ZeroMQ socket. The web application will also use ZeroMQ as an abstraction over the WebSocket interface. Messages will be encoded as JSON and defined in a protocol specification document.
 
-TODO(@DomenicP): add a block diagram.
+![final-project-block-diagram(1)](https://github.com/user-attachments/assets/b896332c-232f-417d-a479-dfb042e0dd62)
 
-The learning objective for this project is to better understand software messaging passing in multi-node/machine and soft real-time contexts. ZeroMQ is able to abstract across a variety of transports (shared memory, sockets, WebSockets, etc.) making it an interesting technology for this application.
+The learning objective for this project is to improve understanding of messaging passing and distributed data paths in multi-node / multi-machine systems as well as soft real-time contexts. ZeroMQ is able to abstract across a variety of transports (shared memory, sockets, WebSockets, etc.) which makes it an interesting technology to study with this project.
 
 # Target Build System
 
@@ -21,25 +20,25 @@ The project will be built using Yocto Kirkstone.
 
 The target hardware for the project is the NVIDIA Jetson Nano Developer Kit (SD Card, 1GB). The Board Support Package (BSP) and Yocto integration will be provided by [meta-tegra](https://github.com/OE4T/meta-tegra/tree/kirkstone-l4t-r32.7.x) on the `kirkstone-l4t-r32.7.x` branch.
 
-- Yocto version: `kirkstone` ([docs](https://docs.yoctoproject.org/4.0.22/))
-- NVIDIA Jetpack version: 4.6.5 ([docs](https://developer.nvidia.com/jetpack-sdk-465))
-- Jetson Linux version: R32.7.5 ([docs](https://docs.nvidia.com/jetson/archives/l4t-archived/l4t-3275/index.html))
+- Yocto `kirkstone` ([docs](https://docs.yoctoproject.org/4.0.22/))
+- NVIDIA Jetpack v4.6.5 ([docs](https://developer.nvidia.com/jetpack-sdk-465))
+- Jetson Linux R32.7.5 ([docs](https://docs.nvidia.com/jetson/archives/l4t-archived/l4t-3275/index.html))
 
 # Open Source Projects Used
 
 Key open-source dependencies of this project include:
 
-- [GStreamer](https://gstreamer.freedesktop.org/): open-source multimedia framework.
-- [Protobuf](https://protobuf.dev/): language-neutral, platform-neutral extensible mechanisms for serializing structured data.
-- [ZeroMQ](https://zeromq.org/): open-source universal messaging library.
+- [GStreamer](https://gstreamer.freedesktop.org/): An open-source multimedia framework.
+- [ZeroMQ](https://zeromq.org/): An open-source universal messaging library.
+- [Actix Web](https://actix.rs/): A powerful, pragmatic, and extremely fast web framework for Rust.
 
-Additional open-source projects may be highlighted on this page as the design progresses.
+Additional open-source projects may be added to this list as the project progresses.
 
 # Previously Discussed Content
 
 Topics from previous courses that will be used in this project:
 
-- Yocto build system for packaging Linux software.
+- Yocto build system for packaging and deploying embedded Linux system images.
 - Linux daemons and system services.
 - Linux hardware interfaces.
 - Socket communication.
@@ -50,10 +49,11 @@ Topics from previous courses that will be used in this project:
 - Linux camera hardware interfaces.
 - Abstractions over sockets (0MQ).
 - Web interfaces to embedded systems.
+- Yocto BSPs and NVIDIA hardware integration.
 
 # Shared Material
 
-This project is standalone from prior coursework in this sequence (beyond referencing basic Yocto examples from the previous course) and does not build on other student's assignments.
+Other than referencing some Yocto examples from the previous course, this project is standalone and does not reuse or build on code from any prior coursework or other students' previous assignments or projects.
 
 # Source Code Organization
 
