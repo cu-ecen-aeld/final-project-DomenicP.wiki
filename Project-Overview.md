@@ -23,6 +23,7 @@ The target hardware for the project is the NVIDIA Jetson Nano Developer Kit (SD 
 - Yocto `kirkstone` ([docs](https://docs.yoctoproject.org/4.0.22/))
 - NVIDIA Jetpack v4.6.5 ([docs](https://developer.nvidia.com/jetpack-sdk-465))
 - Jetson Linux R32.7.5 ([docs](https://docs.nvidia.com/jetson/archives/l4t-archived/l4t-3275/index.html))
+- [Demo distro using `meta-tegra@kirkstone-l4t-r32.7.x`](https://github.com/OE4T/tegra-demo-distro/tree/kirkstone-l4t-r32.7.x)
 
 # Open Source Projects Used
 
