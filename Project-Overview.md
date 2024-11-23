@@ -62,6 +62,10 @@ The Yocto configuration will be hosted at <https://github.com/cu-ecen-aeld/final
 
 The application code will be hosted at <https://github.com/DomenicP/final-project-assignment-DomenicP>.
 
+# Team Members
+
+[@DomenicP](https://github.com/DomenicP) (Individual Project)
+
 # Schedule Page
 
 The project schedule can be found [here](https://github.com/users/DomenicP/projects/1/views/1).
