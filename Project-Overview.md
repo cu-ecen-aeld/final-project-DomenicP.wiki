@@ -32,6 +32,7 @@ Key open-source dependencies of this project include:
 - [GStreamer](https://gstreamer.freedesktop.org/): An open-source multimedia framework.
 - [ZeroMQ](https://zeromq.org/): An open-source universal messaging library.
 - [Actix Web](https://actix.rs/): A powerful, pragmatic, and extremely fast web framework for Rust.
+- [Mender](https://mender.io/): OTA update system integrated with the Tegra demo distro.
 
 Additional open-source projects may be added to this list as the project progresses.
 
