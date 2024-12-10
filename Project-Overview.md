@@ -77,4 +77,4 @@ The project schedule can be found [here](https://github.com/users/DomenicP/proje
 
 # Student Video Demos
 
-Domenic: https://github.com/cu-ecen-aeld/final-project-DomenicP/wiki/Domenic's-Final-Project-Video
+[Domenic's Final Project Video](https://github.com/cu-ecen-aeld/final-project-DomenicP/wiki/Domenic's-Final-Project-Video)
