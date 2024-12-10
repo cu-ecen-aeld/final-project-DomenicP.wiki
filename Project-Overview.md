@@ -74,3 +74,7 @@ The application code will be hosted at <https://github.com/DomenicP/final-projec
 # Schedule Page
 
 The project schedule can be found [here](https://github.com/users/DomenicP/projects/1/views/1).
+
+# Student Video Demos
+
+Domenic: https://github.com/cu-ecen-aeld/final-project-DomenicP/wiki/Domenic's-Final-Project-Video
