@@ -4,7 +4,7 @@ This page provides an overview of [@DomenicP](https://github.com/DomenicP) contr
 
 # Video Outline
 
-See <TODO: insert link to video>
+Video link: https://drive.google.com/file/d/1SrNBVJR9QUhzULsfHlH6JdNZwWH-wtV2/view?usp=drive_link
 
 The video demonstrates:
 
