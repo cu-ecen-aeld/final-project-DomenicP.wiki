@@ -8,7 +8,7 @@ To provide some more interesting embedded hardware interaction, the demo system 
 - The camera server will be responsible for connecting to the USB camera hardware and providing a WebRTC video stream to the user interface. The camera server will use standard Linux video technology such as UVC, v4l2, and gstreamer.
 - The web server and camera servers will run as separate processes and communicate via ZeroMQ socket. The web application will also use ZeroMQ as an abstraction over the WebSocket interface. Messages will be encoded as JSON and defined in a protocol specification document.
 
-![389218832-b896332c-232f-417d-a479-dfb042e0dd62(1)](https://github.com/user-attachments/assets/3ab86824-b323-4eb4-93f4-abe66bf9d975)
+![block-diagram](https://github.com/user-attachments/assets/31e48138-e27a-4580-accc-16129d5ac5dd)
 
 The learning objective for this project is to improve understanding of messaging passing and distributed data paths in multi-node / multi-machine systems as well as soft real-time contexts. ZeroMQ is able to abstract across a variety of transports (shared memory, sockets, WebSockets, etc.) which makes it an interesting technology to study with this project.
 
@@ -33,7 +33,8 @@ Key open-source dependencies of this project include:
 - [ZeroMQ](https://zeromq.org/): An open-source universal messaging library.
 - ~~[Actix Web](https://actix.rs/): A powerful, pragmatic, and extremely fast web framework for Rust.~~
   - This has changed to Flask to simplify and speed up development. The pinned version of the Rust compiler in Yocto for the Jetson Nano is quite old at this point.
-- [Flask](https://flask.palletsprojects.com/en/stable/): Popular Python web app framework
+- [Flask](https://flask.palletsprojects.com/en/stable/): Popular Python web app framework.
+- [Gunicorn](https://gunicorn.org/): Python WSGI HTTP server.
 - [Mender](https://mender.io/): OTA update system integrated with the Tegra demo distro.
 - [MediaMTX](https://github.com/bluenviron/mediamtx): A ready-to-use media server and media proxy that can provide WebRTC streams to a browser.
 
