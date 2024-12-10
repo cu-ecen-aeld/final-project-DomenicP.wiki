@@ -47,3 +47,7 @@ Tools such as [fd](https://github.com/sharkdp/fd) and [ripgrep](https://github.c
 Without proper investment in your tooling and infrastructure, the development cycle for embedded Linux can be quite slow. It's extremely helpful to shorten your build and deploy time using tools such as Mender to install new system images. Enabling a package manager in the image and installing single packages while iterating could also speed up development.
 
 It is also very helpful to be able to test on your development machine and not be reliant on the target hardware. The software architecture should provide a hardware abstraction layer to isolate the logic from hardware details where appropriate. Some hardware interfaces such as USB cameras can also be tested on a development PC in addition to the target hardware, bypassing the system deployment step for testing.
+
+---
+
+[Project Overview](https://github.com/cu-ecen-aeld/final-project-DomenicP/wiki/Project-Overview)
