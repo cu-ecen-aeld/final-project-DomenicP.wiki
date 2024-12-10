@@ -6,9 +6,9 @@ To provide some more interesting embedded hardware interaction, the demo system 
 
 - The web server will be responsible for serving the web app to the user and for forwarding camera commands from the user interface to the camera server. The web server and the user interface will communicate via WebSocket.
 - The camera server will be responsible for connecting to the USB camera hardware and providing a WebRTC video stream to the user interface. The camera server will use standard Linux video technology such as UVC, v4l2, and gstreamer.
-- The web server and camera servers will run as separate processes and communicate via ZeroMQ socket. The web application will also use ZeroMQ as an abstraction over the WebSocket interface. Messages will be encoded as JSON and defined in a protocol specification document.
+- The web server and camera servers will run as separate processes and communicate via ZeroMQ socket. Messages will be encoded as JSON and defined in a protocol specification document.
 
-![block-diagram](https://github.com/user-attachments/assets/31e48138-e27a-4580-accc-16129d5ac5dd)
+![block-diagram](https://github.com/user-attachments/assets/3a770142-e18a-40ad-8787-1cc79e0f60bb)
 
 The learning objective for this project is to improve understanding of messaging passing and distributed data paths in multi-node / multi-machine systems as well as soft real-time contexts. ZeroMQ is able to abstract across a variety of transports (shared memory, sockets, WebSockets, etc.) which makes it an interesting technology to study with this project.
 
